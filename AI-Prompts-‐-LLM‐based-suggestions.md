@@ -12,4 +12,5 @@ Your existing implementation most likely uses a HTML `<input>` element to captur
 
 A basic implementation of ADAC usually uses a debounced input event to start looking for domain names whenever the user starts typing. It is recommended that you switch this off if you just want to support AI prompts. For a hybrid solution you can opt for a higher debounce time and cancel that debounce once a prompt is detected. **ADAC backend assumes prompts have at least two spaces in the input.**
 
-Furthermore, a new function (`getSuggestions()`) has been introduced in [`2.0.0`](https://github.com/realtimeregister/adac-api-client/releases/tag/2.0.0). This function is specifically added to support AI-prompts. All suggestion responses will still flow through `onSuggestion()`.
+Furthermore, a new function (`getSuggestions()`) has been introduced in [`2.0.0`](https://github.com/realtimeregister/adac-api-client/releases/tag/2.0.0). This function is specifically added to support AI-prompts. All suggestion responses will still flow through `onSuggestion()`. When ADAC is done generating suggestions, the `onDone()` hook will be called. 
+
